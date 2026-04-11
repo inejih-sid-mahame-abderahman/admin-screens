@@ -123,7 +123,7 @@
             id: 1,
             src: "admin_dashbaord web ui login page.jpeg",
             title: "Admin Login | تسجيل الدخول الآمن",
-            assign: "Inejih",
+            assign: "Cheick Hama",
             desc: "شاشة دخول المشرف تحتوي على حقلي اسم المستخدم/البريد الإلكتروني وكلمة المرور، مع خيار 'Remember Me' ونسيان كلمة المرور. أمان عالي مع تسجيل IP.",
             tech: ["Next.js 14", "NextAuth.js", "Tailwind CSS"],
             libs: ["bcryptjs", "jsonwebtoken", "react-hook-form"],
@@ -133,7 +133,7 @@
             id: 2,
             src: "admin_dashbaord web ui otp page.jpeg",
             title: "OTP Verification للـ Admin",
-            assign: "Inejih",
+            assign: "Cheick Hama",
             desc: "شاشة إدخال رمز التحقق المكون من 6 أرقام المرسل إلى رقم الهاتف المسجل للمشرف. طبقة أمان ثنائية (2FA).",
             tech: ["Next.js", "Twilio API"],
             libs: ["react-otp-input", "axios"],
@@ -159,21 +159,12 @@
             libs: ["leaflet", "react-leaflet", "recharts", "react-table"],
             flow: "GET /api/admin/drivers → قائمة السائقين; WebSocket لتحديث مواقع السائقين لحظة بلحظة; POST /api/admin/drivers/status لتغيير الحالة."
         },
+       
         {
             id: 5,
-            src: "admin_dashbaord web ui settings page.jpeg",
-            title: "الإعدادات العامة | Settings",
-            assign: "Inejih",
-            desc: "شاشة إعدادات المنصة: تكوين هوية المنصة (الاسم، الشعار، بريد الدعم)، إعدادات بوابات الدفع (Bankily، Masrivi)، اللغة والمنطقة الزمنية، والإشعارات العامة (بريد، SMS، push).",
-            tech: ["Next.js", "React Hook Form", "Zod"],
-            libs: ["react-hook-form", "zod", "uploadthing"],
-            flow: "GET /api/admin/settings → جلب الإعدادات; PUT /api/admin/settings → حفظ التغييرات; POST /api/admin/settings/logo → رفع الشعار."
-        },
-        {
-            id: 6,
             src: "admin_dashbaord web ui user managments page.jpeg",
             title: "إدارة المستخدمين | Users Management",
-            assign: "Inejih",
+            assign: "Cheick Hama",
             desc: "شاشة عرض جميع مستخدمي المنصة (2,543) مع أدوارهم (مشتري، بائع، سائق، مسؤول). تتضمن فلتر حسب الدور والحالة، جدول مفصل مع إجراءات (تعليق، تفعيل، تعديل).",
             tech: ["Next.js", "TanStack Table", "Shadcn/ui"],
             libs: ["@tanstack/react-table", "react-paginate", "react-select"],
@@ -182,50 +173,32 @@
 
         // ========== CHEICK HAMA (5 شاشات: إدارة البائعين + الإعلانات + المدفوعات) ==========
         {
-            id: 7,
+            id: 6,
             src: "admin_dashbaord_web_ui_saller_managments_page.jpeg",
             title: "إدارة البائعين | Sellers Management",
-            assign: "Cheick Hama",
+            assign: "Inejih",
             desc: "شاشة متخصصة للبائعين: إجمالي البائعين 1,284 (+12%)، قيد التحقق 42، قوائم نشطة 8,920، إجمالي مبيعات شهرية 4.2M SAR. جدول تفاصيل البائعين (الموقع، التحقق، المخزون، الأداء) مع توزيع جغرافي ونظام نقاط الجودة.",
             tech: ["Next.js", "Recharts", "React Table"],
             libs: ["recharts", "react-table", "react-hot-toast"],
             flow: "GET /api/admin/sellers → قائمة البائعين; GET /api/admin/sellers/geographic → بيانات الخريطة; POST /api/admin/sellers/verify → توثيق البائع."
         },
         {
-            id: 8,
+            id: 7,
             src: "admin_dashbaord web ui ssailelr listing approvments page.jpeg",
             title: "الموافقة على الإعلانات | Listings Moderation",
-            assign: "Cheick Hama",
+            assign: "Ahmetou",
             desc: "شاشة مراجعة الإعلانات: إجمالي الإعلانات 4,280، قيد الانتظار 156، مرفوض 204. فلتر حسب نوع الحيوان، السعر، الحالة، وتاريخ النشر. إمكانية الموافقة الجماعية أو الفردية.",
             tech: ["Next.js", "Shadcn/ui", "React Query"],
             libs: ["@tanstack/react-query", "react-select", "date-fns"],
             flow: "GET /api/admin/listings?status=pending → جلب الإعلانات; PATCH /api/admin/listings/bulk-approve → موافقة جماعية; POST /api/admin/listings/reject → رفض مع سبب."
         },
+    
+     
         {
-            id: 9,
-            src: "admin_dashbaord web ui order approvments page.jpeg",
-            title: "إدارة الطلبات | Orders Management",
-            assign: "Cheick Hama",
-            desc: "شاشة متابعة جميع طلبات السوق: تعرض رقم الطلب، المشتري، البائع، معلومات الحيوان، المبلغ الإجمالي، والحالة (مدفوع، جاري التجهيز، قيد التوصيل، مكتمل). مع خيارات التصفية حسب التاريخ والمدينة.",
-            tech: ["Next.js", "TanStack Table", "Tailwind"],
-            libs: ["@tanstack/react-table", "date-range-picker", "csv-export"],
-            flow: "GET /api/admin/orders?status=&dateRange= → جلب الطلبات; PATCH /api/admin/orders/{id}/status → تحديث حالة الطلب; POST /api/admin/orders/export → تصدير CSV."
-        },
-        {
-            id: 10,
-            src: "admin_dashbaord web ui paiements manegments page.jpeg",
-            title: "إدارة المدفوعات | Payments & Transactions",
-            assign: "Cheick Hama",
-            desc: "شاشة المعاملات المالية: إجمالي الإيرادات 4.2M SAR (+12%)، مدفوعات قيد التحقق 42، مدفوعات فاشلة 18، مدفوعات نشطة 850K SAR. رسم بياني لحجم المعاملات (Bankily 68% / Masrivi 32%)، وجدول بأحدث المعاملات مع إجراءات التحقق.",
-            tech: ["Next.js", "Recharts", "React Table"],
-            libs: ["recharts", "react-table", "numeral"],
-            flow: "GET /api/admin/payments/transactions → جلب المعاملات; PATCH /api/admin/payments/verify/{id} → تأكيد الدفع; GET /api/admin/payments/volume → بيانات الرسم البياني."
-        },
-        {
-            id: 11,
+            id: 8,
             src: "admin_dashbaord web ui payments pending manegments page.jpeg",
             title: "قائمة المدفوعات المعلقة | Pending Payouts",
-            assign: "Cheick Hama",
+            assign: "Ahmetou",
             desc: "شاشة إضافية لإدارة المدفوعات المعلقة والمدفوعات للبائعين والسائقين. تعرض قائمة الانتظار مع خيارات الدفع الجماعي عبر Bankily/Masrivi.",
             tech: ["Next.js", "React Table"],
             libs: ["axios", "react-hot-toast"],
@@ -234,7 +207,7 @@
 
         // ========== AHMETOU (6 شاشات: التجهيز + إضافات + تحليلات متقدمة) ==========
         {
-            id: 12,
+            id: 9,
             src: "admin_dashbaord web ui animal preperation manegments page.jpeg",
             title: "إدارة مراكز التجهيز (الجزارين)",
             assign: "Ahmetou",
@@ -243,56 +216,11 @@
             libs: ["react-table", "react-select", "rating-star"],
             flow: "GET /api/admin/preparation-providers → قائمة الجزارين; PUT /api/admin/preparation-providers/{id}/status → تحديث الحالة; GET /api/admin/preparation/stats → إحصائيات التجهيز."
         },
-        {
-            id: 13,
-            src: "admin_dashbaord web ui payments details page.jpeg",
-            title: "تفاصيل المدفوعات - قائمة متقدمة",
-            assign: "Ahmetou",
-            desc: "شاشة متقدمة لتفاصيل المدفوعات مع تصفيات متعددة، عرض عمليات السحب، وتقارير مالية مفصلة. تتضمن خيارات تصدير البيانات إلى CSV/PDF.",
-            tech: ["Next.js", "Recharts", "React Table"],
-            libs: ["recharts", "react-csv", "jsPDF"],
-            flow: "GET /api/admin/payments/details → جلب المعاملات مع الفلاتر; GET /api/admin/payments/export → تصدير التقرير."
-        },
-        {
-            id: 14,
-            src: "admin_dashbaord web ui qr code manegments page.jpeg",
-            title: "سجلات QR | QR Logs (افتراضية من التحليل)",
-            assign: "Ahmetou",
-            desc: "شاشة تعرض جميع عمليات مسح QR في النظام: تأكيد استلام الحيوان، تسليم الطلب، وصول السائق إلى الجزار. توفر تاريخ ووقت كل مسح مع تفاصيل المستخدم والموقع.",
-            tech: ["Next.js", "TanStack Table"],
-            libs: ["@tanstack/react-table", "date-fns", "qr-scanner"],
-            flow: "GET /api/admin/qr-logs → جلب سجل المسح; GET /api/admin/qr-logs/export → تصدير; WebSocket لإضافة سجلات حية."
-        },
-        {
-            id: 15,
-            src: "admin_dashbaord web ui notifications page.jpeg",
-            title: "إشعارات المنصة | Notifications Center",
-            assign: "Ahmetou",
-            desc: "شاشة إدارة الإشعارات الجماعية: إرسال إشعارات push/SMS/بريد إلى المستخدمين حسب الفئة (جميع المستخدمين، البائعين فقط، السائقين). تتضمن قوالب جاهزة وجدولة زمنية.",
-            tech: ["Next.js", "Firebase Admin SDK"],
-            libs: ["firebase-admin", "react-datepicker", "react-select"],
-            flow: "POST /api/admin/notifications/send → إرسال إشعار; GET /api/admin/notifications/history → سجل الإشعارات; PUT /api/admin/notifications/templates → حفظ القوالب."
-        },
-        {
-            id: 16,
-            src: "admin_dashbaord web ui reports page.jpeg",
-            title: "التقارير والتحليلات | Reports",
-            assign: "Ahmetou",
-            desc: "شاشة تقارير شاملة: تقارير المبيعات الشهرية، تقارير أداء السائقين، تقارير الجزارين، وتقارير رضا العملاء. مع خيارات تصدير متعددة وجدولة التقارير الدورية.",
-            tech: ["Next.js", "Recharts", "React-PDF"],
-            libs: ["recharts", "react-pdf", "react-chartjs-2"],
-            flow: "GET /api/admin/reports/sales → بيانات المبيعات; GET /api/admin/reports/drivers → أداء السائقين; POST /api/admin/reports/schedule → جدولة تقرير."
-        },
-        {
-            id: 17,
-            src: "admin_dashbaord web ui analytics page.jpeg",
-            title: "تحليلات متقدمة | Advanced Analytics",
-            assign: "Ahmetou",
-            desc: "لوحة تحليلات متقدمة تعرض نمو المنصة، توقعات الإيرادات، سلوك المستخدمين، وتحليل الطلب حسب المنطقة ونوع الحيوان. تستخدم مكتبات رسم بياني تفاعلية.",
-            tech: ["Next.js", "Chart.js", "D3.js"],
-            libs: ["chart.js", "react-chartjs-2", "d3", "date-fns"],
-            flow: "GET /api/admin/analytics/forecast → بيانات التوقعات; GET /api/admin/analytics/user-behavior → تحليل السلوك; GET /api/admin/analytics/regional-demand → الطلب الإقليمي."
-        }
+     
+    
+     
+  
+  
     ];
 
     console.log(`✅ شاشات Admin المستخلصة: ${adminScreens.length}`);
